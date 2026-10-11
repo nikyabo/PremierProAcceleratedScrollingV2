@@ -1,5 +1,7 @@
 Premier Pro Accelerated Scrolling
 
+Website, setup guide and a live demo of the acceleration: https://nvdreamspace.com/premiere-pro-scroll-amplifier
+
 This AutoHotkey (AHK) script enhances Premiere Pro's timeline scrolling experience. While Premiere Pro lacks built-in options for adjusting scroll sensitivity, this script provides granular control, improving navigation precision.
 
 AutoHotkey is open source. Here's the link to the repo if you want to study it:
