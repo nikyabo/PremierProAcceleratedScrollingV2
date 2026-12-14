@@ -29,7 +29,7 @@ MyGui.AddGroupBox("x10 y10 w400 h420", "Premiere-Style Scroll Settings")
 
 ; Scroll Behavior Section
 MyGui.AddText("x20 y35 w380", "Scroll Behavior:")
-ddl := MyGui.AddDropDownList("x20 y55 w120 AltSubmit Choose" smooth_scroll, ["Pixel-Perfect", "Standard"])
+ddl := MyGui.AddDropDownList("x20 y55 w120 AltSubmit Choose" (smooth_scroll ? 1 : 2), ["Pixel-Perfect", "Standard"])
 ddl.OnEvent("Change", InstantUpdate)
 MyGui.AddText("x150 y55 w240 h35 cGray", "Pixel-Perfect: Timeline precision (smooth scrolling for detailed work)`nStandard: Clip browsing (stepped scrolling for quick navigation)")
 
@@ -143,7 +143,7 @@ SetPreset(delay, minMult, maxMult, mode) {
     sldDelay.Value := delay
     sldMin.Value := Floor(minMult*10)
     sldMax.Value := Floor(maxMult*10)
-    ddl.Value := mode + 1  ; +1 because DropDownList is 1-based
+    ddl.Value := mode + 1  ; mode 0 = Pixel-Perfect (item 1), 1 = Standard (item 2)
     InstantUpdate()
 }
 
@@ -154,7 +154,9 @@ InstantUpdate(*) {
     alt_min_multiplier := sldMin.Value/10
     alt_max_multiplier := sldMax.Value/10
     tooltips := cbTooltips.Value
-    smooth_scroll := ddl.Value - 1  ; Convert back to 0-based
+    ; Item 1 is Pixel-Perfect, the smooth mode; item 2 is Standard, the stepped one.
+    ; This used to be ddl.Value - 1, which ran the opposite mode to the one chosen.
+    smooth_scroll := (ddl.Value = 1) ? 1 : 0
     normal_scroll := cbNormal.Value
     UpdateStatusBar()
 }
@@ -258,7 +260,7 @@ UpdateStatusBar() {
         alt_scroll_delay,
         Round(alt_min_multiplier, 1),
         Round(alt_max_multiplier, 1),
-        smooth_scroll ? "Standard" : "Pixel-Perfect"
+        smooth_scroll ? "Pixel-Perfect" : "Standard"
     )
     sbStatus.Text := status_text
 }
